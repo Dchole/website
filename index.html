@@ -31,6 +31,7 @@
 .toy.ring{width:2.6em; height:2.6em; padding:0; justify-content:center; border-radius:50%; background:var(--white)}
 .toy.ring i{width:1.1em; height:1.1em; border-radius:50%; background:var(--blue); translate:.25em 0}
 .toy.sq{width:2.3em; height:2.3em; padding:0; justify-content:center; border-radius:.5em}
+.toy.sq svg{width:58%; height:58%; fill:none; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
 .physics .pile{position:static}
 .physics .toy{position:absolute; left:0; top:0; will-change:transform}
 .toy:active{cursor:grabbing}
@@ -365,7 +366,7 @@
           <span class="toy" style="--c:var(--ink); --t:#fff; --s:1.25rem">Web apps</span>
           <span class="toy" style="--c:var(--lime); --s:1.1rem">Accessibility</span>
           <span class="toy" style="--c:#fff; --s:1.15rem">Automations</span>
-          <span class="toy sq" style="--c:var(--coral); --s:1.4rem"></span>
+          <span class="toy sq" style="--c:var(--coral); --s:1.4rem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
           <span class="toy" style="--c:var(--sky); --s:1.2rem">UX</span>
           <span class="toy" style="--c:var(--sun); --s:1.05rem">Integrations</span>
           <span class="toy" style="--c:var(--ink); --t:#fff; --s:1.1rem">Dashboards</span>
@@ -641,7 +642,11 @@
       if(fine){
         const mouse=Mouse.create(box);
         ['mousewheel','DOMMouseScroll','wheel'].forEach(n=>mouse.element.removeEventListener(n, mouse.mousewheel));
-        Composite.add(engine.world, MouseConstraint.create(engine,{mouse, constraint:{stiffness:.18, render:{visible:false}}}));
+        const mc=MouseConstraint.create(engine,{mouse, constraint:{stiffness:.18, render:{visible:false}}});
+        Composite.add(engine.world, mc);
+        // let go wherever the button is released, even outside the hero, so nothing stays stuck in mid-air
+        const release=()=>{ mouse.button=-1; mc.body=null; mc.constraint.bodyB=null; mc.constraint.pointB=null; };
+        addEventListener('mouseup', release); addEventListener('blur', release); box.addEventListener('mouseleave', ()=>{ if(mc.body) release(); });
       } else {
         box.addEventListener('click', e=>{ const r=box.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
           bodies.forEach(b=>{ if(!b) return; const dx=b.position.x-px, dy=b.position.y-py, d=Math.max(1,Math.hypot(dx,dy)); if(d<160) Body.applyForce(b,b.position,{x:dx/d*.03*b.mass, y:-.07*b.mass}); }); });
