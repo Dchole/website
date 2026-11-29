@@ -63,21 +63,21 @@
 }
 
 /* ---------- Capabilities ---------- */
-.caps{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:32px 64px; align-items:start}
+.caps{overflow-anchor:none; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:32px 64px; align-items:start}
 @media (max-width:960px){ .caps{grid-template-columns:1fr} }
 .cap-list{list-style:none; margin:0; padding:0; border-top:2px solid var(--ink)}
 .cap-list button{all:unset; box-sizing:border-box; width:100%; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:6px 16px; padding:22px 0; border-bottom:1px solid var(--line); position:relative}
 .cap-list button::before{content:""; position:absolute; left:0; bottom:-1px; height:3px; width:100%; background:var(--blue); transform:scaleX(0); transform-origin:left; transition:transform .6s var(--ease)}
 .cap-list button[aria-selected="true"]::before{transform:scaleX(1)}
-.cap-list b{font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:800; letter-spacing:-.045em; line-height:1.05; color:#8D8A99; transition:color .35s var(--ease)}
-.cap-list button:hover b, .cap-list button[aria-selected="true"] b{color:var(--ink)}
-.cap-list .ic{align-self:center; color:var(--blue); opacity:0; transform:translateX(-8px); transition:opacity .35s, transform .45s var(--ease); width:1.4em; height:1.4em}
-.cap-list button[aria-selected="true"] .ic{opacity:1; transform:none}
-.cap-list span{grid-column:1 / -1; color:var(--muted); max-height:0; overflow:hidden; opacity:0; transition:max-height .6s var(--ease), opacity .4s}
-.cap-list button[aria-selected="true"] span{max-height:9em; opacity:1}
+.cap-list button > b{font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:800; letter-spacing:-.045em; line-height:1.05; color:#8D8A99; transition:color .35s var(--ease)}
+.cap-list button:hover > b, .cap-list button[aria-selected="true"] > b{color:var(--ink)}
+.cap-list button > .ic{align-self:center; color:var(--blue); opacity:0; transform:translateX(-8px); transition:opacity .35s, transform .45s var(--ease); width:1.4em; height:1.4em}
+.cap-list button[aria-selected="true"] > .ic{opacity:1; transform:none}
+.cap-list button > span{grid-column:1 / -1; color:var(--muted); max-height:0; overflow:hidden; opacity:0; transition:max-height .6s var(--ease), opacity .4s}
+.cap-list button[aria-selected="true"] > span{max-height:9em; opacity:1}
 .cap-list button:focus-visible{outline:3px solid var(--blue); outline-offset:4px}
 .cap-stage{position:sticky; top:104px; display:grid; grid-template-columns:minmax(0,1fr); min-width:0; height:540px; border-radius:20px; overflow:hidden; background:var(--white); border:1px solid var(--line); box-shadow:0 40px 80px -50px rgba(18,16,25,.45)}
-@media (max-width:960px){ .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; width:100%; aspect-ratio:16/10; align-self:start} .motion{grid-template-rows:auto auto auto} }
+@media (max-width:960px){ .cap-list li .cap-stage{margin:0 0 22px; animation:open .45s var(--ease)} .cap-list li .panel:not(.on){display:none} .cap-list button > span{transition:none} .cap-list li:has(.cap-stage) button{border-bottom:0} .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; width:100%; aspect-ratio:16/10; align-self:start} .motion{grid-template-rows:auto auto auto} }
 .panel{grid-area:1 / 1; position:relative; min-width:0; grid-template-columns:minmax(0,1fr); opacity:0; visibility:hidden; transform:scale(1.02); transition:opacity .5s var(--ease), transform .8s var(--ease), visibility 0s .5s; display:grid}
 .panel.on{opacity:1; visibility:visible; transform:none; transition:opacity .5s var(--ease), transform .8s var(--ease)}
 .panel > img{width:100%; height:100%; object-fit:cover; object-position:top left}
@@ -405,7 +405,7 @@
           <li><button role="tab" aria-selected="false" aria-controls="pn-4" id="tb-4"><b>Motion with a purpose</b><svg class="ic"><use href="#i-arrow"/></svg><span>Animation that tells people something happened, not decoration. See three examples from our work.</span></button></li>
         </ul>
         <div class="cap-stage">
-          <figure class="panel on" id="pn-0" role="tabpanel" aria-labelledby="tb-0" style="margin:0"><img src="shots/zeebay-fold.jpg" alt="The top of Zeebay's homepage: a bold 'Dress bold' hero with category tiles"><figcaption><span>Zeebay, above the fold</span></figcaption></figure>
+          <figure class="panel on" id="pn-0" role="tabpanel" aria-labelledby="tb-0" style="margin:0"><img src="shots/zeebay-fold.jpg" alt="The top of Zeebay's homepage: a bold 'Dress bold' hero with category tiles"><figcaption><span>Zeebay storefront</span></figcaption></figure>
           <div class="panel" id="pn-1" role="tabpanel" aria-labelledby="tb-1"><div class="pad a11y">
             <div><i><svg class="ic"><use href="#i-ear"/></svg></i><b>Works with screen readers</b><span>Blind and low-vision customers can hear every button, price and message read aloud, and still buy or book.</span></div>
             <div><i><svg class="ic"><use href="#i-kbd"/></svg></i><b>No mouse or touch needed</b><span>Everything works with a keyboard or a switch device, for people who can't use a mouse or a touch screen.</span></div>
@@ -677,8 +677,14 @@
 
   /* Capabilities */
   const tabs=[...document.querySelectorAll('.cap-list [role=tab]')], panels=[...document.querySelectorAll('.cap-stage .panel')];
-  const pick=i=>{ tabs.forEach((t,j)=>t.setAttribute('aria-selected', j===i)); panels.forEach((p,j)=>p.classList.toggle('on', j===i)); };
-  tabs.forEach((t,i)=>{ t.addEventListener('click',()=>pick(i)); if(fine) t.addEventListener('mouseenter',()=>pick(i)); t.addEventListener('focus',()=>pick(i));
+  const stage=document.querySelector('.cap-stage'), caps=document.querySelector('.caps'), narrow=matchMedia('(max-width:960px)');
+  let sel=0;
+  // On phones the preview opens right under the chosen point; on wider screens it sits beside the list
+  const dock=()=>{ if(narrow.matches) tabs[sel].parentElement.appendChild(stage); else if(stage.parentElement!==caps) caps.appendChild(stage); };
+  const pick=(i,scroll)=>{ sel=i; tabs.forEach((t,j)=>t.setAttribute('aria-selected', j===i)); panels.forEach((p,j)=>p.classList.toggle('on', j===i)); dock();
+    if(scroll && narrow.matches) requestAnimationFrame(()=>{ const top=tabs[i].getBoundingClientRect().top; if(top<72||top>innerHeight*.5) scrollTo({top:scrollY+top-84, behavior:'instant'}); }); };
+  narrow.addEventListener('change', dock); dock();
+  tabs.forEach((t,i)=>{ t.addEventListener('click',()=>pick(i,true)); if(fine) t.addEventListener('mouseenter',()=>pick(i)); t.addEventListener('focus',()=>{ if(!narrow.matches) pick(i); });
     t.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); tabs[(i+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length].focus(); } }); });
 
   /* Motion examples: play one clip at a time, advance when it ends */
