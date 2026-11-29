@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Shaboshabo case study · Dchole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+html{padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px)}
+body{--bg:#231A14; --fg:#F6EFE6; --fg-2:#C9BBAA; --acc:#EC6A24; --rule:rgba(246,239,230,.18); --acc-ink:#B4480F; --acc-soft:#FBE3D3}
+.p-hero canvas{position:absolute; inset:0; width:100%; height:100%; opacity:.5; pointer-events:none}
+.p-hero .wrap{position:relative}
+.launch{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.launch div{padding:24px; border-radius:20px; background:var(--white); border:1px solid var(--line); display:grid; gap:8px; transition:transform .5s var(--ease), border-color .4s}
+.launch b{font-size:2.4rem; font-weight:900; letter-spacing:-.05em; line-height:1}
+.launch h3{font-size:1.2rem; letter-spacing:-.02em}
+.launch p{color:var(--muted); font-size:.95rem}
+@media (max-width:860px){ .launch{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="logo" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="currentColor"/><circle cx="16.5" cy="13" r="5.2" style="fill:#5B3DF5"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="Dchole home"><svg aria-hidden="true"><use href="#logo"/></svg>dchole</a>
+  <ul><li><a href="index.html#services">Services</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#systems">Systems</a></li><li><a href="index.html#process">Process</a></li><li><a href="about.html">About</a></li></ul>
+  <a class="btn btn-white" href="mailto:derekoware47@gmail.com?subject=Project%20like%20Shaboshabo">Email us</a>
+</div></nav>
+
+<main>
+  <header class="p-hero">
+    <canvas id="roads" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="crumbs"><a class="ulink" href="index.html#work">Work</a><span aria-hidden="true">/</span><span>Shaboshabo</span></p>
+      <h1>Shaboshabo</h1>
+      <p class="lede">Rider and driver apps for rides and deliveries in a growing mining city, with every fare worked out on the real road network before anyone books.</p>
+      <dl class="p-meta">
+        <div><dt>What we did</dt><dd>Product design, apps, admin, API, website</dd></div>
+        <div><dt>Platform</dt><dd>Android rider &amp; driver apps, web admin</dd></div>
+        <div><dt>Status</dt><dd>Google Play closed testing</dd></div>
+        <div><dt>Visit</dt><dd><a class="ulink" href="https://shaboshabo.io" target="_blank" rel="noopener">shaboshabo.io ↗</a></dd></div>
+      </dl>
+      <div class="p-shot"><div class="bar"><i></i><i></i><i></i><span>shaboshabo.io</span></div><img src="shots/shabo-fold.jpg" alt="Shaboshabo homepage: Your city, in motion"></div>
+    </div>
+  </header>
+
+  <section class="sec" style="padding-top:clamp(64px,8vw,104px)">
+    <div class="wrap">
+      <div class="glance">
+        <div><b>1,144</b><span>real road stretches mapped for pricing</span></div>
+        <div><b>2</b><span>Android apps: one for riders, one for drivers</span></div>
+        <div><b>1.2s</b><span>until the landing page's main content shows on a phone</span></div>
+        <div><b>88 KB</b><span>for the whole landing page, in three requests</span></div>
+      </div>
+      <p class="note-s">Load figures measured on an emulated phone in November 2026.</p>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">The product</span><h3>Two ways to move, one tap each</h3>
+          <p>Riders book a car or a motorbike to get across town. Traders book a cargo tricycle for cement, furniture or market goods. Either way, the fare is on screen before they confirm, and the driver is live on the map.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Car, bike and cargo, with vans planned next</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Fare shown up front, every time</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Cash, mobile money or card</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/s-ways.jpg" alt="Shaboshabo's two services: rides and cargo"></div><div class="phone-frame"><img src="shots/shabo-mob.jpg" alt="Shaboshabo on a phone"></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Pricing engine</span><h3>Fares from the real map</h3>
+          <p>Straight-line pricing is wrong wherever roads wind, and riders notice. We mapped every main road, back lane and local shortcut from open map data, then price each trip on the route the driver will actually take.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>1,144 road stretches from OpenStreetMap</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Fare and arrival time calculated to the metre</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>On the website, the route draws itself from pickup to destination</span></li></ul></div>
+        <div class="f-media"><div class="frame"><video class="clip" style="background:#FBF8F1" src="shots/m-shabo.mp4" poster="shots/m-shabo.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Recording of the Shaboshabo website: the route draws from pickup to destination on the road map"></video></div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Safety</span><h3>Safety built in, not bolted on</h3>
+          <p>Every driver is ID-checked and their vehicle inspected before their first ride. Riders can share a live trip link with family, and an SOS button sends their location in one tap.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Verified drivers and vehicles</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Live trip sharing and in-app calling</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>One-tap SOS with live location</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/s-safety.jpg" alt="Shaboshabo's safety features"></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Driver app</span><h3>A side that drivers want to join</h3>
+          <p>A ride service is only as good as its drivers. The driver app handles sign-up from the phone, trips and calling, and pays out weekly straight to mobile money. The admin dashboard covers vetting, dispatch and the service area.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Weekly payouts to mobile money</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Sign-up and vetting without paperwork</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/s-earn.jpg" alt="Shaboshabo's driver earnings section"></div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Landing page</span><h3>A website that draws the city</h3>
+          <p>The homepage is the product's first ride. A small canvas engine draws the city's real roads stroke by stroke as you scroll, then runs a route between two well-known landmarks and lands it with a pop. It still reads in full without JavaScript, settles instantly for anyone who prefers reduced motion, and loads its road data only when needed.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>88 KB page, three requests</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Waitlist that texts people the day the service launches</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/shabo-fold.jpg" alt="Shaboshabo homepage with the road map behind the headline"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="l-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="l-h">Getting it into people's hands</h2><p>Shipping an app is more than code. We handled the store side too.</p></div>
+      <div class="launch">
+        <div data-reveal><b>2</b><h3>Apps through Play review</h3><p>Rider and driver apps prepared, reviewed and published to Google Play's closed testing track.</p></div>
+        <div data-reveal="80"><b>14</b><h3>Days of tester runs</h3><p>A tester programme set up to meet Google's requirement of 12 testers for 14 days before production.</p></div>
+        <div data-reveal="160"><b>2</b><h3>Policy deadlines tracked</h3><p>New Play requirements, from precise-location declarations to trader status, mapped against both apps well before they take effect.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="o-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="o-h">What the client gets</h2><p>A ride and delivery business that's ready to launch, not just a pair of apps.</p></div>
+      <div class="outcomes">
+        <div data-reveal><h3>Trust from day one</h3><p>Fair, upfront fares on real routes and safety features riders can see.</p></div>
+        <div data-reveal="80"><h3>A supply of drivers</h3><p>A driver app and weekly payouts that make signing up worth it.</p></div>
+        <div data-reveal="160"><h3>A launch list waiting</h3><p>A fast website collecting riders and drivers before the service goes live.</p></div>
+      </div>
+      <div class="stack-row" style="margin-top:40px"><span>Android</span><span>Astro</span><span>Canvas 2D</span><span>OpenStreetMap</span><span>Railway</span><span>Vercel</span><span>Mobile money</span></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom:clamp(96px,12vw,160px)">
+    <div class="wrap">
+      <a class="next" href="work-zeebay.html" style="--nbg:#0C7D74; --nfg:#FFFFFF" data-cursor="Next project" data-cb="#D4FF3A" data-ct="#11130A"><div><small>Next project</small><h2>Zeebay</h2><p style="opacity:.85; margin-top:10px">A store run from WhatsApp, built to rank.</p></div><img src="shots/zeebay-fold.jpg" alt=""></a>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="c-h">
+    <div class="wrap"><h2 id="c-h">Planning an app? <span>Tell us where it needs to go.</span></h2>
+      <a class="bigmail" href="mailto:derekoware47@gmail.com?subject=Project%20like%20Shaboshabo"><span id="email">derekoware47@gmail.com</span><svg class="ic"><use href="#i-out"/></svg></a>
+      <div class="close-row"><button class="copy" type="button" data-copy="email"><svg class="ic"><use href="#i-copy"/></svg><span>Copy address</span></button></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dchole</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="work-zeebay.html">Zeebay</a><a href="work-kawona.html">Kawona</a><a href="about.html">About</a></nav></div></footer>
+<script src="site.js"></script>
+<script>
+/* Background activity: a road network drawing itself behind the hero */
+(function(){
+  const c=document.getElementById('roads'), x=c.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,segs=[],t0=null;
+  function build(){ const r=c.getBoundingClientRect(), d=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; c.width=W*d; c.height=H*d; x.setTransform(d,0,0,d,0,0);
+    let s=7; const rnd=()=>((s=(s*9301+49297)%233280)/233280); segs=[]; const cols=14, rows=10, pts=[];
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)pts.push([(i+.5+(rnd()-.5)*.7)/cols*W,(j+.5+(rnd()-.5)*.7)/rows*H]);
+    const at=(i,j)=>pts[j*cols+i];
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){ if(i<cols-1&&rnd()>.2)segs.push([at(i,j),at(i+1,j)]); if(j<rows-1&&rnd()>.25)segs.push([at(i,j),at(i,j+1)]); }
+    segs.sort((a,b)=>a[0][0]-b[0][0]); }
+  function draw(ts){ if(t0===null)t0=ts; const n=reduce?segs.length:Math.min(segs.length,Math.floor((ts-t0)/14));
+    x.clearRect(0,0,W,H); x.strokeStyle='rgba(246,239,230,.22)'; x.lineWidth=1;
+    for(let k=0;k<n;k++){ const [a,b]=segs[k]; x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(b[0],b[1]); x.stroke(); }
+    if(n<segs.length) requestAnimationFrame(draw); }
+  build(); requestAnimationFrame(draw); addEventListener('resize',()=>{ build(); t0=null; requestAnimationFrame(draw); });
+})();
+</script>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.clip').forEach(v=>{v.pause();v.removeAttribute('autoplay');v.controls=true});</script>
+</body>
+</html>

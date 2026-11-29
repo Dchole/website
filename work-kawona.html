@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Kawona case study · Dchole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+html{padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px)}
+body{--bg:#0F1F4D; --fg:#F4EEE3; --fg-2:#B8C0DA; --acc:#E0B23D; --rule:rgba(244,238,227,.18); --acc-ink:#1E3A8A; --acc-soft:#E3E8F8}
+.suite{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+.app{position:relative; padding:24px; border-radius:20px; background:var(--white); border:1px solid var(--line); display:grid; gap:10px; align-content:start; transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .4s}
+.app .ic{width:40px; height:40px; padding:9px; border-radius:12px; background:#0F1F4D; color:#E0B23D}
+.app h3{font-size:1.35rem; letter-spacing:-.03em}
+.app p{color:var(--muted); font-size:.95rem}
+.app small{font-weight:700; color:var(--acc-ink)}
+@media (max-width:1000px){ .suite{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .suite{grid-template-columns:1fr} }
+.walls{background:#0F1F4D; color:#F4EEE3; border-radius:18px; padding:clamp(20px,3vw,32px); display:grid; gap:10px; box-shadow:0 30px 70px -40px rgba(11,13,20,.6)}
+.walls div{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:12px; border:1px solid rgba(244,238,227,.18); background:rgba(255,255,255,.04); transition:background .3s, transform .4s var(--ease)}
+.walls b{font-weight:700} .walls span{color:#B8C0DA; font-size:.88rem; text-align:right}
+.walls .arrow{justify-self:center; color:#E0B23D; font-size:.8rem; text-align:center; border:0; background:none; padding:0}
+.stamp-demo{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+.stamp-demo button{all:unset; cursor:pointer; font-weight:800; letter-spacing:.06em; padding:8px 14px; border:3px solid currentColor; border-radius:8px; rotate:-6deg; transition:transform .2s}
+.stamp-demo button:hover{transform:scale(1.06)}
+.stamp-demo button:focus-visible{outline:3px solid #1F35E0; outline-offset:3px}
+.stamp-demo .paid{color:#B8860B} .stamp-demo .late{color:#C2412D}
+.thump{animation:thump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thump{0%{transform:scale(2.2); opacity:0} 60%{transform:scale(.92); opacity:1} 100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+  <symbol id="logo" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="currentColor"/><circle cx="16.5" cy="13" r="5.2" style="fill:#5B3DF5"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="Dchole home"><svg aria-hidden="true"><use href="#logo"/></svg>dchole</a>
+  <ul><li><a href="index.html#services">Services</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#systems">Systems</a></li><li><a href="index.html#process">Process</a></li><li><a href="about.html">About</a></li></ul>
+  <a class="btn btn-white" href="mailto:derekoware47@gmail.com?subject=Project%20like%20Kawona">Email us</a>
+</div></nav>
+
+<main>
+  <header class="p-hero">
+    <div class="wrap">
+      <p class="crumbs"><a class="ulink" href="index.html#work">Work</a><span aria-hidden="true">/</span><span>Kawona</span></p>
+      <h1>Kawona</h1>
+      <p class="lede">A complete app suite for a fintech startup: the software vehicle fleet owners, their drivers and their investors use to keep one honest record of every payment.</p>
+      <dl class="p-meta">
+        <div><dt>What we did</dt><dd>Architecture, design, every app</dd></div>
+        <div><dt>Suite</dt><dd>Office app, driver app, investor portal, API</dd></div>
+        <div><dt>Status</dt><dd>In production, billing live</dd></div>
+        <div><dt>Visit</dt><dd><a class="ulink" href="https://kawona.com" target="_blank" rel="noopener">kawona.com ↗</a></dd></div>
+      </dl>
+      <div class="p-shot"><div class="bar"><i></i><i></i><i></i><span>kawona.com</span></div><img src="shots/kawona-fold.jpg" alt="Kawona homepage: Manage your fleet from your phone"></div>
+    </div>
+  </header>
+
+  <section class="sec" style="padding-top:clamp(64px,8vw,104px)">
+    <div class="wrap">
+      <div class="glance">
+        <div><b>3 + 1</b><span>apps for three kinds of user, on one API</span></div>
+        <div><b>2,001</b><span>automated tests guarding the money</span></div>
+        <div><b>1.0s</b><span>until the landing page's main content shows on a phone</span></div>
+        <div><b>141 KB</b><span>for the whole landing page, in five requests</span></div>
+      </div>
+      <p class="note-s">Load figures measured on an emulated phone in November 2026.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="s-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="s-h">One suite, three audiences</h2><p>Fleet owners lend vehicles to drivers who pay daily or weekly, often with investors funding the vehicles. Each of them gets an app built for how they work.</p></div>
+      <div class="suite">
+        <div class="app" data-reveal><svg class="ic"><use href="#i-desk"/></svg><h3>Office app</h3><p>Vehicles, drivers, contracts, collections, expenses and reports for the owner and their staff.</p><small>For owners</small></div>
+        <div class="app" data-reveal="80"><svg class="ic"><use href="#i-phone"/></svg><h3>Driver app</h3><p>Opened from a link, signed in with an SMS code, works offline. Drivers see their own dues and pay in the app.</p><small>For drivers</small></div>
+        <div class="app" data-reveal="160"><svg class="ic"><use href="#i-pie"/></svg><h3>Investor portal</h3><p>A private, read-only view of their vehicles, earnings, payouts and monthly statements.</p><small>For investors</small></div>
+        <div class="app" data-reveal="240"><svg class="ic"><use href="#i-api"/></svg><h3>API &amp; billing</h3><p>One API behind every app, with subscription plans, a free trial and in-app payments built in.</p><small>For the business</small></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">The core</span><h3>A ledger nobody can quietly change</h3>
+          <p>Everything in Kawona hangs off one record. Cash, mobile money and in-app card payments all land in the same ledger, each with a date, a method and a reference. Mistakes are reversed with a new entry, never edited away, so owners and drivers can both trust what they see.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Append-only payments, mirrored for investor payouts</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Balances and arrears computed from the record, never stored by hand</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Money maths in its own tested package, property-tested across contract types</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/k-trust.jpg" alt="A driver's payment record showing a reversal logged as its own entry"></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Contracts</span><h3>Contracts that match real life</h3>
+          <p>Fleets run on hire-purchase ("work and pay") and lease agreements. Kawona models both, including which days a driver actually works, so a rest day is never marked as a missed payment.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Signed agreement PDFs generated from templates, frozen once executed</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Operating days per contract, so Sundays off stay off</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Documents filed against vehicles and drivers, with expiry dates tracked</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/k-steps.jpg" alt="Kawona's three steps: add a vehicle, set the contract, record payments"></div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Office app</span><h3>See the whole fleet at a glance</h3>
+          <p>Owners open the office app and immediately see who has paid today, who is behind and who is catching up. Search finds a vehicle from part of a plate, a misspelled name or a few digits of a phone number.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Collections, arrears and expenses on one dashboard</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Fuzzy search across plates, names and phone numbers</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Bottom sheets and big touch targets for running it from a phone</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/k-progress.jpg" alt="Kawona's progress view of operators and amounts owed"></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Driver app</span><h3>Drivers see their own numbers</h3>
+          <p>No app store and no password to forget. Drivers open a link, enter an SMS code and see what they owe, what they've paid and their balance. It keeps working with no signal, and they can pay right there.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Installable web app that works offline</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>In-app payments through Paystack, recorded instantly</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Private driver photos, served only to the right business</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/k-driver.jpg" alt="Kawona's driver app on a phone"></div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Investor portal</span><h3>Investors serve themselves</h3>
+          <p>Investors who fund vehicles used to wait for whatever the owner sent them. Now they open a private link and see their share, what they've earned and been paid, and a PDF statement for every month, generated by the same engine as the owner's screens so the numbers always agree.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Each investor sees only their own vehicles</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Links stored only as secure hashes, and revocable by the owner</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Monthly statements that can't disagree with the dashboard</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/k-investors.jpg" alt="An investor's monthly statement in Kawona"></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Security</span><h3>Two walls between every business</h3>
+          <p>Many fleets share one platform, so isolation can't depend on one check. Every request is scoped to its business in the application, and the database enforces the same rule again with row-level security. A test proves the separation on every single endpoint.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Builds fail if a new endpoint has no isolation test</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Accounts and organisations handled by a dedicated auth provider</span></li></ul></div>
+        <div class="f-media"><div class="walls" aria-label="How a request reaches the data">
+          <div><b>Request</b><span>Signed-in user, office or driver app</span></div>
+          <div><b>Wall 1 · Application</b><span>Every query scoped to the user's business</span></div>
+          <div><b>Wall 2 · Database</b><span>Row-level security enforces it again</span></div>
+          <div><b>Data</b><span>Only that business's records</span></div>
+        </div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Landing page</span><h3>A landing page that tells the story</h3>
+          <p>The marketing site replaced an old page builder with something that moves with intent. Headline words rise into place, payment stamps thump down onto a ledger, the photo hangs like a pinned print, and road-marker dividers pace the scroll from "km 1" to the pricing table. All of it in 141 KB.</p>
+          <div class="stamp-demo" aria-label="Try the stamp animation"><button type="button" class="paid">PAID</button><button type="button" class="late">NOT YET</button></div>
+          <p class="note-s" style="margin:0">Tap a stamp to land it, like the ledger on the landing page.</p></div>
+        <div class="f-media"><div class="frame"><video class="clip" style="background:#F5EFE3" src="shots/m-kawona.mp4" poster="shots/m-kawona.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Recording of the Kawona landing page: handwritten notebook entries fly into the digital ledger"></video></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="o-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="o-h">What the startup gets</h2><p>Not a prototype: a business that can sign up customers and charge them.</p></div>
+      <div class="outcomes">
+        <div data-reveal><h3>A product ready to sell</h3><p>Five subscription plans, a 30-day free trial, yearly billing and in-app payments, all live in production.</p></div>
+        <div data-reveal="80"><h3>Trust built in</h3><p>Owners, drivers and investors read the same record, and nothing changes without a trace.</p></div>
+        <div data-reveal="160"><h3>Room to grow</h3><p>One API, a typed monorepo and thousands of tests, so new features don't break the money.</p></div>
+      </div>
+      <div class="stack-row" style="margin-top:40px"><span>TypeScript</span><span>Next.js</span><span>Nest.js</span><span>pnpm monorepo</span><span>PostgreSQL</span><span>Row-level security</span><span>Clerk</span><span>Paystack</span><span>PWA</span><span>Playwright</span></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom:clamp(96px,12vw,160px)">
+    <div class="wrap">
+      <a class="next" href="work-shaboshabo.html" style="--nbg:#231A14; --nfg:#F6EFE6" data-cursor="Next project" data-cb="#EC6A24" data-ct="#1F1100"><div><small>Next project</small><h2>Shaboshabo</h2><p style="opacity:.8; margin-top:10px">Rider and driver apps, priced on the real road network.</p></div><img src="shots/shabo-fold.jpg" alt=""></a>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="c-h">
+    <div class="wrap"><h2 id="c-h">Building a startup? <span>Let's talk about your suite.</span></h2>
+      <a class="bigmail" href="mailto:derekoware47@gmail.com?subject=Project%20like%20Kawona"><span id="email">derekoware47@gmail.com</span><svg class="ic"><use href="#i-out"/></svg></a>
+      <div class="close-row"><button class="copy" type="button" data-copy="email"><svg class="ic"><use href="#i-copy"/></svg><span>Copy address</span></button></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dchole</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="work-zeebay.html">Zeebay</a><a href="work-shaboshabo.html">Shaboshabo</a><a href="about.html">About</a></nav></div></footer>
+<script src="site.js"></script>
+<script>
+document.querySelectorAll('.stamp-demo button').forEach(b=>b.addEventListener('click',()=>{ b.classList.remove('thump'); void b.offsetWidth; b.classList.add('thump'); }));
+</script>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.clip').forEach(v=>{v.pause();v.removeAttribute('autoplay');v.controls=true});</script>
+</body>
+</html>

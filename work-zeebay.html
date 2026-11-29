@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Zeebay case study · Dchole</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+html{padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px)}
+body{--bg:#0C7D74; --fg:#FFFFFF; --fg-2:#D3EEEA; --acc:#D4FF3A; --rule:rgba(255,255,255,.24); --acc-ink:#0A6B63; --acc-soft:#D9F5F1}
+.wa{background:#0B141A; border-radius:20px; padding:18px; display:grid; gap:12px; color:#E9EDEF; font-size:.92rem; box-shadow:0 30px 70px -40px rgba(0,0,0,.6)}
+.wa-top{display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid #22303A}
+.wa-top i{width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#6D5BFF,#FF4FA3)}
+.wa-top b{display:block} .wa-top span{font-size:.78rem; color:#8696A0}
+.msg{justify-self:end; max-width:78%; background:#005C4B; border-radius:12px 12px 2px 12px; padding:6px; display:grid; gap:6px}
+.msg img{border-radius:8px; aspect-ratio:1/1; object-fit:cover; width:100%}
+.msg p{padding:0 6px 4px; font-size:.9rem}
+.msg small{justify-self:end; font-size:.7rem; color:#B6D4CC; padding-right:6px}
+.wa-cat{border-radius:20px; overflow:hidden; background:#161616; border:1px solid #2A2A2A; box-shadow:0 30px 70px -40px rgba(0,0,0,.7); transition:transform .7s var(--ease)}
+.wa-cat img{width:100%}
+.wa-cat figcaption{padding:10px 16px 12px; font-size:.8rem; color:#A9A9A9; border-top:1px solid #2A2A2A}
+.flow{display:grid; justify-items:center; color:var(--muted); font-size:.85rem; gap:4px}
+.flow .ic{color:var(--acc-ink); width:1.6em; height:1.6em; animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.prod{background:#fff; border-radius:16px; border:1px solid var(--line); padding:14px; display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:center; box-shadow:0 20px 50px -34px rgba(0,0,0,.5)}
+.prod img{border-radius:10px; aspect-ratio:1/1; object-fit:cover}
+.prod b{font-size:1.1rem; letter-spacing:-.02em; display:block}
+.prod span{color:var(--muted); font-size:.88rem}
+.prod em{font-style:normal; font-weight:700; background:#D4FF3A; color:#11130A; padding:2px 8px; border-radius:999px; font-size:.82rem; margin-left:6px}
+.serp{background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(18px,3vw,32px); display:grid; gap:14px; box-shadow:0 30px 70px -40px rgba(11,13,20,.4)}
+.serp .q{display:flex; align-items:center; gap:10px; padding:11px 16px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+.serp .res{display:grid; gap:4px}
+.serp .res small{color:#4d5156; font-size:.82rem}
+.serp .res b{color:#1a0dab; font-weight:500; font-size:1.12rem}
+.serp .rich{display:flex; gap:12px; font-size:.82rem; color:#4d5156} .serp .rich em{font-style:normal; color:#188038; font-weight:600}
+.serp .res p{color:#4d5156; font-size:.9rem}
+.serp .cap{font-size:.75rem; color:var(--muted)}
+.funnel{background:var(--ink); color:#fff; border-radius:16px; padding:clamp(18px,3vw,32px); display:grid; gap:14px}
+.funnel h4{font-size:1.1rem; letter-spacing:-.02em}
+.fr{display:grid; grid-template-columns:120px 1fr 56px; gap:12px; align-items:center; font-size:.9rem}
+.fr .t{height:26px; border-radius:6px; background:rgba(255,255,255,.08); overflow:hidden}
+.fr .f{height:100%; width:var(--w); background:linear-gradient(90deg,#D4FF3A,#7CF0B0); border-radius:6px; transform-origin:left; animation:grow 1.4s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.fr .v{text-align:right; font-variant-numeric:tabular-nums; font-weight:700}
+.funnel small{color:#A3A6B4; font-size:.78rem}
+.src{display:flex; flex-wrap:wrap; gap:8px} .src span{font-size:.8rem; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.1)}
+.phone-solo{max-width:300px; margin-inline:auto; border-radius:34px; padding:8px; background:#0B0D14; box-shadow:0 40px 80px -30px rgba(0,0,0,.6); transition:transform .8s var(--ease)}
+.phone-solo img{border-radius:27px}
+.zdemo{margin-top:8px; border-radius:20px; background:#EDEDF4; padding:18px; display:grid; gap:18px; font-family:var(--font)}
+.zbar{display:flex; justify-content:space-between; align-items:center; gap:12px}
+.zlogo{display:flex; align-items:center; gap:8px; font-weight:900; letter-spacing:.02em; font-size:1.2rem; color:#16141D}
+.zlogo i{width:22px; height:14px; position:relative} .zlogo i::before,.zlogo i::after{content:""; position:absolute; top:0; width:14px; height:14px; border-radius:50%} .zlogo i::before{left:0; background:#6D5BFF} .zlogo i::after{left:8px; background:#FF4FA3; mix-blend-mode:multiply}
+.bag-link{background:#16141D; color:#fff; height:46px; border-radius:999px; display:inline-flex; align-items:center; gap:10px; padding:0 8px 0 18px; font-size:14px; font-weight:600}
+.bag-link svg{width:20px; height:20px}
+.bag-count{background:#D4FF3A; min-width:30px; height:30px; padding:0 6px; color:#16141D; border-radius:999px; display:grid; place-items:center; font-weight:800; font-variant-numeric:tabular-nums}
+.bag-count.bump{animation:bump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{40%{background:#FF4FA3; color:#16141D; transform:scale(1.4)}}
+.add-btn{all:unset; box-sizing:border-box; cursor:pointer; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:12px; min-height:62px; border-radius:999px; background:#D4FF3A; color:#16141D; font-weight:900; font-size:17px; letter-spacing:.04em; text-transform:uppercase; box-shadow:inset 0 -3px 0 rgba(0,0,0,.12); transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.add-btn:hover{transform:translateY(-2px)}
+.add-btn:active{transform:scale(.97)}
+.add-btn:focus-visible{outline:3px solid #6D5BFF; outline-offset:3px}
+.add-btn > svg{width:18px; height:18px}
+.add-btn .btn-load{position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .2s}
+.add-btn.loading{background:repeating-linear-gradient(-45deg,#D4FF3A 0 7px,#C2EE2C 7px 14px); background-size:28px 28px; animation:btn-stripe .6s linear infinite; pointer-events:none}
+.add-btn.loading > svg, .add-btn.loading .btn-label{opacity:0}
+.add-btn.loading .btn-load{opacity:1}
+@keyframes btn-stripe{100%{background-position:28px 0}}
+.load-art{position:relative; width:72px; height:38px; display:block; color:#16141D}
+.load-art i{position:absolute; top:6px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:2px; opacity:0; animation:throw-1 4.2s linear infinite}
+.load-art i:nth-child(1){background:#FF4FA3} .load-art i:nth-child(2){background:#6D5BFF; animation-name:throw-2} .load-art i:nth-child(3){background:#3DC3FF; animation-name:throw-3}
+.load-art svg{position:absolute; bottom:-2px; left:50%; width:28px; height:28px; margin-left:-14px; overflow:visible; transform-origin:50% 95%; animation:bag-shake 4.2s ease-in-out infinite}
+.load-art i, .load-art svg, .bag-handle{animation-delay:-.15s}
+.bag-handle{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; transform-box:fill-box; transform-origin:50% 100%; animation:handle-swing 4.2s ease-in-out infinite}
+.bag-body{fill:#D4FF3A; stroke:currentColor; stroke-width:2; stroke-linejoin:round}
+.add-btn:not(.loading) .load-art *{animation-play-state:paused}
+@keyframes throw-1{0%{opacity:0; animation-timing-function:ease-out; transform:translate(-32px,12px) rotate(0)} .71%{opacity:1} 5%{animation-timing-function:ease-in; transform:translate(-15px,-10px) rotate(-150deg)} 10.71%{opacity:1; transform:translateY(16px) rotate(-320deg)} 10.95%,100%{opacity:0; transform:translateY(16px) rotate(-320deg)}}
+@keyframes throw-2{0%,33.33%{opacity:0; animation-timing-function:ease-out; transform:translate(32px,12px) rotate(0)} 34.05%{opacity:1} 38.33%{animation-timing-function:ease-in; transform:translate(15px,-10px) rotate(150deg)} 44.05%{opacity:1; transform:translateY(16px) rotate(320deg)} 44.29%,100%{opacity:0; transform:translateY(16px) rotate(320deg)}}
+@keyframes throw-3{0%,66.67%{opacity:0; animation-timing-function:ease-out; transform:translate(-32px,12px) rotate(0)} 67.38%{opacity:1} 71.67%{animation-timing-function:ease-in; transform:translate(-15px,-10px) rotate(-150deg)} 77.38%{opacity:1; transform:translateY(16px) rotate(-320deg)} 77.62%,100%{opacity:0; transform:translateY(16px) rotate(-320deg)}}
+@keyframes bag-shake{0%,10.71%{transform:none} 11.43%{transform:translateY(2px) scale(1.1,.84) rotate(4deg)} 13.1%{transform:rotate(15deg)} 15.95%{transform:rotate(-8deg)} 18.57%{transform:rotate(4deg)} 21.19%{transform:rotate(-1.5deg)} 24.05%,44.05%{transform:none} 44.76%{transform:translateY(2px) scale(1.1,.84) rotate(-4deg)} 46.43%{transform:rotate(-15deg)} 49.29%{transform:rotate(8deg)} 51.9%{transform:rotate(-4deg)} 54.52%{transform:rotate(1.5deg)} 57.38%,77.38%{transform:none} 78.1%{transform:translateY(2px) scale(1.1,.84) rotate(4deg)} 79.76%{transform:rotate(15deg)} 82.62%{transform:rotate(-8deg)} 85.24%{transform:rotate(4deg)} 87.86%{transform:rotate(-1.5deg)} 90.71%,100%{transform:none}}
+@keyframes handle-swing{0%,10.71%{transform:none} 12.14%{transform:rotate(-6deg)} 14.52%{transform:rotate(20deg)} 17.38%{transform:rotate(-11deg)} 20.24%{transform:rotate(5deg)} 22.62%{transform:rotate(-2deg)} 25%,44.05%{transform:none} 45.48%{transform:rotate(6deg)} 47.86%{transform:rotate(-20deg)} 50.71%{transform:rotate(11deg)} 53.57%{transform:rotate(-5deg)} 55.95%{transform:rotate(2deg)} 58.33%,77.38%{transform:none} 78.81%{transform:rotate(-6deg)} 81.19%{transform:rotate(20deg)} 84.05%{transform:rotate(-11deg)} 86.9%{transform:rotate(5deg)} 89.29%{transform:rotate(-2deg)} 91.67%,100%{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="logo" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="currentColor"/><circle cx="16.5" cy="13" r="5.2" style="fill:#5B3DF5"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="mark" href="index.html" aria-label="Dchole home"><svg aria-hidden="true"><use href="#logo"/></svg>dchole</a>
+  <ul><li><a href="index.html#services">Services</a></li><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#systems">Systems</a></li><li><a href="index.html#process">Process</a></li><li><a href="about.html">About</a></li></ul>
+  <a class="btn btn-white" href="mailto:derekoware47@gmail.com?subject=Project%20like%20Zeebay">Email us</a>
+</div></nav>
+
+<main>
+  <header class="p-hero">
+    <div class="wrap">
+      <p class="crumbs"><a class="ulink" href="index.html#work">Work</a><span aria-hidden="true">/</span><span>Zeebay</span></p>
+      <h1>Zeebay</h1>
+      <p class="lede">A one-of-one streetwear store that's managed from the owner's WhatsApp, moves like a magazine, loads fast on a phone and ranks on Google.</p>
+      <dl class="p-meta">
+        <div><dt>What we did</dt><dd>Design, build, SEO, analytics</dd></div>
+        <div><dt>Platform</dt><dd>Store &amp; admin at the edge</dd></div>
+        <div><dt>Status</dt><dd>Live, selling nationwide</dd></div>
+        <div><dt>Visit</dt><dd><a class="ulink" href="https://zeebay.shop" target="_blank" rel="noopener">zeebay.shop ↗</a></dd></div>
+      </dl>
+      <div class="p-shot"><div class="bar"><i></i><i></i><i></i><span>zeebay.shop</span></div><img src="shots/zeebay-fold.jpg" alt="Zeebay homepage: Dress bold"></div>
+    </div>
+  </header>
+
+  <section class="sec" style="padding-top:clamp(64px,8vw,104px)">
+    <div class="wrap">
+      <div class="glance">
+        <div><b>1.3s</b><span>until the main content shows on a phone</span></div>
+        <div><b>100</b><span>Lighthouse SEO score on every page tested</span></div>
+        <div><b>52</b><span>pages in a sitemap that updates itself</span></div>
+        <div><b>0</b><span>cookies needed for the shop's analytics</span></div>
+      </div>
+      <p class="note-s">Load time measured on an emulated phone in November 2026.</p>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Automation</span><h3>The catalog runs from WhatsApp</h3>
+          <p>The owner already keeps their products in their WhatsApp Business catalog, where customers browse them. So we didn't hand them another dashboard to learn: the shop is served straight from that catalog, with each product's photo, name and price.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Add a product to the WhatsApp catalog, and it shows up in the shop</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Sold pieces leave the rail, the sitemap and the feed on their own</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>An admin is there for edits, but day to day it's just WhatsApp</span></li></ul></div>
+        <div class="f-media" style="display:grid; gap:10px; max-width:460px; justify-self:center; width:100%">
+          <figure class="wa-cat" style="margin:0"><img src="shots/z-wa-catalog.jpg" alt="Zeebay's WhatsApp Business catalog, showing shirts and jerseys under Products"><figcaption>Zeebay's WhatsApp Business catalog</figcaption></figure>
+          <div class="flow" aria-hidden="true"><svg class="ic"><use href="#i-down"/></svg>Appears in the shop</div>
+          <div class="prod"><img src="shots/z-wa-item.jpg" alt=""><div><b>Cross Heart <em>GH₵180</em></b><span>Tops · Only one available · Add to bag</span></div></div>
+        </div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Interactive design</span><h3>A store with a point of view</h3>
+          <p>Streetwear shoppers judge a store in seconds. The homepage reads like a magazine spread: colour-blocked tiles, a "shop by vibe" cloud, a live count of pieces left on the rail, and big, loud type that matches the clothes.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>One-of-one scarcity made visible: "When it's gone, it's gone"</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Delivery times and every way to pay, right on the homepage</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>A WhatsApp shortcut for measurements and extra photos</span></li></ul></div>
+        <div class="f-media"><div class="frame"><img src="shots/z-bento.jpg" alt="Zeebay's colour-blocked homepage tiles"></div><div class="phone-frame"><img src="shots/zeebay-mob.jpg" alt="Zeebay on a phone"></div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">Motion</span><h3>Animation that makes buying fun</h3>
+          <p>Adding to the bag isn't a silent counter change. The piece is thrown into the bag, the bag shakes and the count bumps. Pages slide into each other with native view transitions, the "one of one" badge turns slowly, and the lookbook scrolls on its own with a pause button for anyone who prefers it still.</p>
+          <div class="zdemo"><div class="zbar"><span class="zlogo"><i></i>ZEEBAY</span><span class="bag-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>Bag<span class="bag-count" id="bagN" aria-live="polite">0</span></span></div>
+            <button class="add-btn" type="button" id="addBag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="btn-label">Add to bag</span><span class="btn-load" aria-hidden="true"><span class="load-art"><i></i><i></i><i></i><svg viewBox="0 0 24 24"><path class="bag-handle" d="M9 9V7a3 3 0 0 1 6 0v2"/><path class="bag-body" d="M5 9h14l-1.1 11a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8z"/></svg></span></span></button></div>
+          <p class="note-s" style="margin:0">Try it: this is the store's real add-to-bag animation, rebuilt from its code.</p></div>
+        <div class="f-media"><div class="frame"><video class="clip" style="background:#EDEDF4" src="shots/m-zeebay.mp4" poster="shots/m-zeebay.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Recording of the Zeebay store: the item flies into the bag and the count bumps"></video></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Performance</span><h3>Fast on the phone in your pocket</h3>
+          <p>Almost every customer shops on mobile data, so speed is the feature. Photos are converted to modern formats and sized for the screen, pages are rendered at the edge close to the shopper, and nothing heavy loads before the first piece is on screen.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Main content visible in about 1.3 seconds on a phone</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>WebP images with exact sizes, so nothing jumps while loading</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Served from Cloudflare's network, close to every shopper</span></li></ul></div>
+        <div class="f-media"><div class="phone-solo"><img src="shots/zeebay-product-mob.jpg" alt="A Zeebay product page on a phone"></div></div>
+      </div>
+
+      <div class="feature" data-reveal>
+        <div class="f-text"><span class="tag-k">SEO</span><h3>Built to be found</h3>
+          <p>A new store is invisible until search engines understand it. Every product page tells Google its price, availability and brand, the sitemap updates itself as pieces sell, and every old address redirects to one canonical domain.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>Lighthouse SEO score of 100 on every page tested</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Admin, bag and checkout kept out of search results</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>A product feed ready for free Google Shopping listings</span></li></ul></div>
+        <div class="f-media"><div class="serp"><div class="q"><svg class="ic"><use href="#i-search"/></svg>black and gold baggy jeans</div>
+          <div class="res"><small>zeebay.shop › product › goldblck</small><b>Goldblck · Trousers | Zeebay</b><div class="rich"><em>In stock</em><span>GH₵250</span><span>Size L</span></div><p>One-of-one baggy jeans, checked by hand for fabric, stitching and print. Delivered across Ghana.</p></div>
+          <span class="cap">Illustration of how the product data can appear in search results.</span></div></div>
+      </div>
+
+      <div class="feature flip" data-reveal>
+        <div class="f-text"><span class="tag-k">Insights</span><h3>Numbers the owner can trust</h3>
+          <p>The admin has its own Insights page: visitors, paid orders, sales and conversion, where visitors drop off between viewing a piece and paying, which channels bring buyers, and which pieces get the most attention.</p>
+          <ul><li><svg class="ic"><use href="#i-check"/></svg><span>No cookies, so no consent banner in the shopper's way</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Bots and cloud traffic filtered out, so the count is real people</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Old data deleted automatically after 400 days</span></li></ul></div>
+        <div class="f-media"><div class="funnel"><h4>From visit to sale, last 30 days</h4>
+          <div class="fr"><span>Viewed a piece</span><div class="t"><div class="f" style="--w:100%"></div></div><span class="v">100%</span></div>
+          <div class="fr"><span>Added to bag</span><div class="t"><div class="f" style="--w:38%; animation-delay:.1s"></div></div><span class="v">38%</span></div>
+          <div class="fr"><span>Reached checkout</span><div class="t"><div class="f" style="--w:21%; animation-delay:.2s"></div></div><span class="v">21%</span></div>
+          <div class="fr"><span>Paid</span><div class="t"><div class="f" style="--w:12%; animation-delay:.3s"></div></div><span class="v">12%</span></div>
+          <div class="src"><span>Instagram</span><span>TikTok</span><span>Google</span><span>WhatsApp</span><span>Direct</span></div>
+          <small>Illustration with sample numbers, laid out like the store's Insights page.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="o-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="o-h">What the owner gets</h2><p>A store that mostly runs itself, gets found, and shows what's working.</p></div>
+      <div class="outcomes">
+        <div data-reveal><h3>Less admin</h3><p>New pieces go up from the chat the owner already uses, and sold pieces disappear from the shop, sitemap and feed without anyone touching them.</p></div>
+        <div data-reveal="80"><h3>New customers from search</h3><p>Product pages that search engines understand, a perfect SEO score and a feed ready for free Google Shopping listings.</p></div>
+        <div data-reveal="160"><h3>Decisions from real numbers</h3><p>Which posts bring buyers, where shoppers drop off and which pieces they want, without cookie banners or bot noise.</p></div>
+      </div>
+      <div class="stack-row" style="margin-top:40px"><span>Cloudflare Workers</span><span>Edge rendering</span><span>View Transitions</span><span>WebP pipeline</span><span>Schema.org</span><span>Cookieless analytics</span><span>Mobile money</span></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom:clamp(96px,12vw,160px)">
+    <div class="wrap">
+      <a class="next" href="work-kawona.html" style="--nbg:#0F1F4D; --nfg:#F4EEE3" data-cursor="Next project" data-cb="#E0B23D" data-ct="#1A1300"><div><small>Next project</small><h2>Kawona</h2><p style="opacity:.8; margin-top:10px">A full app suite for a fintech startup.</p></div><img src="shots/kawona-fold.jpg" alt=""></a>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="c-h">
+    <div class="wrap"><h2 id="c-h">Want a store like this? <span>Send us a few lines.</span></h2>
+      <a class="bigmail" href="mailto:derekoware47@gmail.com?subject=Project%20like%20Zeebay"><span id="email">derekoware47@gmail.com</span><svg class="ic"><use href="#i-out"/></svg></a>
+      <div class="close-row"><button class="copy" type="button" data-copy="email"><svg class="ic"><use href="#i-copy"/></svg><span>Copy address</span></button></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dchole</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="work-kawona.html">Kawona</a><a href="work-shaboshabo.html">Shaboshabo</a><a href="about.html">About</a></nav></div></footer>
+<script src="site.js"></script>
+<script>
+(function(){
+  const btn=document.getElementById('addBag'), n=document.getElementById('bagN');
+  btn.addEventListener('click',()=>{
+    btn.classList.add('loading'); btn.setAttribute('aria-busy','true');
+    setTimeout(()=>{ btn.classList.remove('loading'); btn.removeAttribute('aria-busy'); n.textContent=+n.textContent+1; n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }, 1450);
+  });
+})();
+</script>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.clip').forEach(v=>{v.pause();v.removeAttribute('autoplay');v.controls=true});</script>
+</body>
+</html>

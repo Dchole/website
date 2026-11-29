@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dchole-website
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /shots/*
+        name: Cache-Control
+        value: public, max-age=604800
