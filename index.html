@@ -16,14 +16,14 @@
 .hero{background:var(--blue); color:var(--on-blue); position:relative; overflow:hidden}
 .hero .wrap{position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px 40px; padding-block:clamp(40px,5vw,64px) 0; height:clamp(640px, calc(100svh - 72px), 860px)}
 .hero-copy{display:grid; gap:28px; align-content:center; padding-bottom:clamp(40px,6vw,72px); position:relative; z-index:2}
-.hero h1{font-size:clamp(2.8rem,6.2vw,5.6rem); font-weight:900; letter-spacing:-.05em; line-height:.94; max-width:12ch}
+.hero h1{font-size:clamp(2.2rem,min(6.2vw,10.5vw),5.6rem); font-weight:900; letter-spacing:-.05em; line-height:.94; max-width:12ch}
 .hero h1 .w{display:inline-block; animation:word .9s var(--ease) both}
 .hero h1 mark{background:var(--lime); color:var(--ink); padding:0 .12em .04em; border-radius:.12em; display:inline-block; rotate:-2deg; white-space:nowrap}
 @keyframes word{from{transform:translateY(.4em); opacity:.15}}
 .hero .sub{font-size:1.2rem; color:var(--on-blue-2); max-width:48ch}
 .hero .sub b{color:var(--on-blue); font-weight:600}
 .cta{display:flex; flex-wrap:wrap; gap:12px}
-.toybox{position:relative; min-height:460px; touch-action:pan-y}
+.toybox{position:relative; min-height:460px; touch-action:pan-y; overflow:hidden; overflow:clip}
 .toybox .hint{position:absolute; right:0; top:8px; font-size:.85rem; font-weight:600; color:var(--on-blue-2); display:flex; align-items:center; gap:8px}
 .toybox .hint .ic{width:18px; height:18px}
 .pile{position:absolute; inset:auto 0 0 0; display:flex; flex-wrap:wrap-reverse; gap:8px; justify-content:center; align-content:flex-start; padding-bottom:4px}
@@ -34,7 +34,7 @@
 .physics .pile{position:static}
 .physics .toy{position:absolute; left:0; top:0; will-change:transform}
 .toy:active{cursor:grabbing}
-@media (max-width:960px){ .hero .wrap{grid-template-columns:1fr; height:auto} .hero-copy{padding-bottom:0} .toybox{min-height:300px} .toybox .hint{display:none} .toy{--s:1rem!important} }
+@media (max-width:960px){ .hero h1{font-size:clamp(2.2rem,10.5vw,4.4rem)} .hero .wrap{grid-template-columns:1fr; height:auto} .hero-copy{padding-bottom:0} .toybox{min-height:320px; margin-top:8px} .toybox .hint{display:none} .toy{--s:1rem!important} }
 
 /* ---------- Showcase deck ---------- */
 .showcase{background:var(--blue); color:var(--on-blue); height:190vh; position:relative; border-top:1px solid var(--blue-line)}
@@ -57,7 +57,7 @@
 .labels span{color:var(--on-blue-2); font-size:.95rem}
 @media (max-width:820px){
   .showcase{height:auto} .stage{position:relative; top:0; height:auto; min-height:0; display:block; padding-block:32px 8px}
-  .stage-h{padding:0 0 20px} .deck{height:auto; display:grid; gap:16px; padding-inline:max(20px, env(safe-area-inset-left, 0px))}
+  .stage-h{padding-top:0; padding-bottom:20px} .deck{height:auto; display:grid; gap:16px; padding-inline:max(20px, env(safe-area-inset-left, 0px))}
   .card{position:relative; left:auto; top:auto; width:100%; translate:none; transform:none!important} .labels{display:none}
 }
 
@@ -75,9 +75,9 @@
 .cap-list span{grid-column:1 / -1; color:var(--muted); max-height:0; overflow:hidden; opacity:0; transition:max-height .6s var(--ease), opacity .4s}
 .cap-list button[aria-selected="true"] span{max-height:9em; opacity:1}
 .cap-list button:focus-visible{outline:3px solid var(--blue); outline-offset:4px}
-.cap-stage{position:sticky; top:104px; display:grid; height:540px; border-radius:20px; overflow:hidden; background:var(--white); border:1px solid var(--line); box-shadow:0 40px 80px -50px rgba(18,16,25,.45)}
-@media (max-width:960px){ .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; aspect-ratio:16/10} }
-.panel{grid-area:1 / 1; position:relative; opacity:0; visibility:hidden; transform:scale(1.02); transition:opacity .5s var(--ease), transform .8s var(--ease), visibility 0s .5s; display:grid}
+.cap-stage{position:sticky; top:104px; display:grid; grid-template-columns:minmax(0,1fr); min-width:0; height:540px; border-radius:20px; overflow:hidden; background:var(--white); border:1px solid var(--line); box-shadow:0 40px 80px -50px rgba(18,16,25,.45)}
+@media (max-width:960px){ .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; width:100%; aspect-ratio:16/10; align-self:start} .motion{grid-template-rows:auto auto auto} }
+.panel{grid-area:1 / 1; position:relative; min-width:0; grid-template-columns:minmax(0,1fr); opacity:0; visibility:hidden; transform:scale(1.02); transition:opacity .5s var(--ease), transform .8s var(--ease), visibility 0s .5s; display:grid}
 .panel.on{opacity:1; visibility:visible; transform:none; transition:opacity .5s var(--ease), transform .8s var(--ease)}
 .panel > img{width:100%; height:100%; object-fit:cover; object-position:top left}
 .panel figcaption{position:absolute; left:16px; bottom:16px; display:flex; gap:12px; font-size:.82rem; font-weight:600}
@@ -111,14 +111,14 @@
 .serp .rich{display:flex; gap:12px; font-size:.82rem; color:#4d5156}
 .serp .rich em{font-style:normal; color:#188038; font-weight:600}
 .serp .cap{font-size:.75rem; color:var(--muted)}
-.motion{background:var(--paper); padding:clamp(16px,2.4vw,24px); display:grid; grid-template-rows:auto 1fr auto; gap:14px; height:100%}
+.motion{background:var(--paper); padding:clamp(16px,2.4vw,24px); display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr auto; min-width:0; gap:14px; height:100%}
 .mtabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:4px}
-.mtabs button{all:unset; cursor:pointer; text-align:center; padding:9px 6px; border-radius:9px; font-weight:700; font-size:.86rem; color:var(--muted); position:relative; overflow:hidden; transition:background .3s, color .3s}
+.mtabs button{all:unset; box-sizing:border-box; min-width:0; cursor:pointer; text-align:center; padding:9px 6px; line-height:1.25; border-radius:9px; font-weight:700; font-size:.86rem; color:var(--muted); position:relative; overflow:hidden; transition:background .3s, color .3s}
 .mtabs button:hover{color:var(--ink)}
 .mtabs button[aria-pressed="true"]{background:var(--ink); color:#fff}
 .mtabs button::after{content:""; position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--lime); transform:scaleX(var(--prog,0)); transform-origin:left}
 .mtabs button:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
-.mstage{position:relative; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--line); min-height:260px}
+.mstage{position:relative; width:100%; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--line); min-height:260px}
 .mv{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .45s var(--ease)}
 .mv.on{opacity:1}
 .mwhy{position:relative; min-height:4.8em}
@@ -128,7 +128,7 @@
 
 /* ---------- Offers ---------- */
 .offers{border-top:2px solid var(--ink)}
-.offer{position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 56px; gap:16px 48px; align-items:center; padding:40px 24px; margin-inline:-24px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit}
+.offer{position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 56px; gap:16px 48px; align-items:center; padding:40px 20px; margin-inline:-20px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit}
 .offer::before{content:""; position:absolute; inset:6px 0; z-index:-1; background:var(--white); border-radius:16px; opacity:0; transform:scale(.985); transition:opacity .4s var(--ease), transform .5s var(--ease)}
 .offer:hover::before, .offer:focus-visible::before{opacity:1; transform:none}
 .offer h3{transition:transform .5s var(--ease), color .3s}
@@ -616,40 +616,42 @@
   /* Hero toy box: service pills drop in and can be thrown around */
   (function toys(){
     const box=document.getElementById('toybox'), pile=document.getElementById('pile');
-    if(reduce || !window.Matter) return;            // static pile stays as the resting state
-    const {Engine, Bodies, Composite, Body, Mouse, MouseConstraint, Events}=Matter;
+    if(reduce || !window.Matter || !('IntersectionObserver' in window)) return;   // the static pile is the resting state
+    const {Engine, Bodies, Composite, Body, Mouse, MouseConstraint}=Matter;
     const els=[...pile.children];
-    const sizes=els.map(e=>({w:e.offsetWidth, h:e.offsetHeight}));
-    box.classList.add('physics');
+    let engine, bodies=[], walls=[], sizes=[], running=false, started=false, last=0;
     const W=()=>box.clientWidth, H=()=>box.clientHeight;
-    const engine=Engine.create(); engine.gravity.y=1.1;
-    let walls=[];
-    function makeWalls(){ Composite.remove(engine.world, walls); const w=W(), h=H(), t=200;
-      walls=[Bodies.rectangle(w/2,h+t/2,w*3,t,{isStatic:true}), Bodies.rectangle(-t/2,h/2-400,t,h*3,{isStatic:true}), Bodies.rectangle(w+t/2,h/2-400,t,h*3,{isStatic:true})];
+    function makeWalls(){ Composite.remove(engine.world, walls); const w=W(), h=H(), t=400;
+      walls=[Bodies.rectangle(w/2,h+t/2,w*3,t,{isStatic:true}), Bodies.rectangle(w/2,-t/2,w*3,t,{isStatic:true}),
+             Bodies.rectangle(-t/2,h/2,t,h*3,{isStatic:true}), Bodies.rectangle(w+t/2,h/2,t,h*3,{isStatic:true})];
       Composite.add(engine.world, walls); }
-    makeWalls();
-    const bodies=els.map((e,i)=>{ const {w,h}=sizes[i]; const round=e.classList.contains('ring');
-      const x=40+Math.random()*(W()-80), y=-80-i*55;
-      const b=round? Bodies.circle(x,y,w/2,{restitution:.45, friction:.3, density:.002})
-                   : Bodies.rectangle(x,y,w,h,{chamfer:{radius:Math.min(h/2, e.classList.contains('sq')? h*.22 : h/2)}, restitution:.4, friction:.35, density:.0016});
-      Body.setAngle(b,(Math.random()-.5)*.8); return b; });
-    Composite.add(engine.world, bodies);
-    if(fine){
-      const mouse=Mouse.create(box);
-      mouse.element.removeEventListener('mousewheel', mouse.mousewheel); mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel); mouse.element.removeEventListener('wheel', mouse.mousewheel);
-      const mc=MouseConstraint.create(engine,{mouse, constraint:{stiffness:.18, render:{visible:false}}});
-      Composite.add(engine.world, mc);
-    } else {
-      box.addEventListener('click', e=>{ const r=box.getBoundingClientRect(); const px=e.clientX-r.left, py=e.clientY-r.top;
-        bodies.forEach(b=>{ const dx=b.position.x-px, dy=b.position.y-py, d=Math.hypot(dx,dy); if(d<160) Body.applyForce(b,b.position,{x:dx/d*.04*b.mass, y:-.09*b.mass}); }); });
+    function place(){ bodies.forEach((b,i)=>{ const {w,h}=sizes[i]; els[i].style.transform=`translate(${b.position.x-w/2}px,${b.position.y-h/2}px) rotate(${b.angle}rad)`; }); }
+    function start(){
+      started=true;
+      sizes=els.map(e=>({w:e.offsetWidth, h:e.offsetHeight}));
+      engine=Engine.create(); engine.gravity.y=1.1; makeWalls();
+      box.classList.add('physics');
+      els.forEach(e=>{ e.style.transform='translate(-9999px,0)'; });
+      // drop the pills in one by one, inside the box, so none ever sit over the text
+      els.forEach((e,i)=>setTimeout(()=>{ const {w,h}=sizes[i]; const round=e.classList.contains('ring');
+        const x=Math.min(W()-w/2-4, Math.max(w/2+4, w/2+Math.random()*(W()-w))), y=h/2+6;
+        const b=round? Bodies.circle(x,y,w/2,{restitution:.45, friction:.3, density:.002})
+                     : Bodies.rectangle(x,y,w,h,{chamfer:{radius:Math.min(h/2, e.classList.contains('sq')? h*.22 : h/2)}, restitution:.4, friction:.35, density:.0016});
+        Body.setAngle(b,(Math.random()-.5)*.8); bodies[i]=b; Composite.add(engine.world,b); }, i*110));
+      if(fine){
+        const mouse=Mouse.create(box);
+        ['mousewheel','DOMMouseScroll','wheel'].forEach(n=>mouse.element.removeEventListener(n, mouse.mousewheel));
+        Composite.add(engine.world, MouseConstraint.create(engine,{mouse, constraint:{stiffness:.18, render:{visible:false}}}));
+      } else {
+        box.addEventListener('click', e=>{ const r=box.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+          bodies.forEach(b=>{ if(!b) return; const dx=b.position.x-px, dy=b.position.y-py, d=Math.max(1,Math.hypot(dx,dy)); if(d<160) Body.applyForce(b,b.position,{x:dx/d*.03*b.mass, y:-.07*b.mass}); }); });
+      }
+      last=performance.now(); requestAnimationFrame(frame);
     }
-    let running=true, last=performance.now();
-    function frame(now){ const dt=Math.min(32, now-last); last=now; if(running){ Engine.update(engine, dt);
-        bodies.forEach((b,i)=>{ const {w,h}=sizes[i]; els[i].style.transform=`translate(${b.position.x-w/2}px,${b.position.y-h/2}px) rotate(${b.angle}rad)`; }); }
-      requestAnimationFrame(frame); }
-    requestAnimationFrame(frame);
-    new IntersectionObserver(es=>{ running=es[0].isIntersecting; }).observe(box);
-    let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ makeWalls(); bodies.forEach(b=>{ if(b.position.x>W()-20) Body.setPosition(b,{x:W()-60,y:b.position.y}); }); },150); });
+    function frame(now){ const dt=Math.min(32, now-last); last=now; if(running){ Engine.update(engine, dt); place(); } requestAnimationFrame(frame); }
+    new IntersectionObserver(es=>{ running=es[0].isIntersecting; if(running && !started) start(); }, {threshold:.35}).observe(box);
+    let rt, lastW=innerWidth; addEventListener('resize',()=>{ if(!started) return; clearTimeout(rt); rt=setTimeout(()=>{ makeWalls();
+      bodies.forEach((b,i)=>{ if(!b) return; const {w}=sizes[i]; Body.setPosition(b,{x:Math.min(W()-w/2-4, Math.max(w/2+4,b.position.x)), y:Math.min(H()-20, Math.max(20,b.position.y))}); Body.setVelocity(b,{x:0,y:0}); }); place(); },150); });
   })();
 
   /* Showcase deck */
