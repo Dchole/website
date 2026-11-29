@@ -77,7 +77,7 @@
 .cap-list button[aria-selected="true"] > span{max-height:9em; opacity:1}
 .cap-list button:focus-visible{outline:3px solid var(--blue); outline-offset:4px}
 .cap-stage{position:sticky; top:104px; display:grid; grid-template-columns:minmax(0,1fr); min-width:0; height:540px; border-radius:20px; overflow:hidden; background:var(--white); border:1px solid var(--line); box-shadow:0 40px 80px -50px rgba(18,16,25,.45)}
-@media (max-width:960px){ .cap-list li .cap-stage{margin:0 0 22px; animation:open .45s var(--ease)} .cap-list li .panel:not(.on){display:none} .cap-list button > span{transition:none} .cap-list li:has(.cap-stage) button{border-bottom:0} .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; width:100%; aspect-ratio:16/10; align-self:start} .motion{grid-template-rows:auto auto auto} }
+@media (max-width:960px){ .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; width:100%; aspect-ratio:16/10; align-self:start} .motion{grid-template-rows:auto auto auto} }
 .panel{grid-area:1 / 1; position:relative; min-width:0; grid-template-columns:minmax(0,1fr); opacity:0; visibility:hidden; transform:scale(1.02); transition:opacity .5s var(--ease), transform .8s var(--ease), visibility 0s .5s; display:grid}
 .panel.on{opacity:1; visibility:visible; transform:none; transition:opacity .5s var(--ease), transform .8s var(--ease)}
 .panel > img{width:100%; height:100%; object-fit:cover; object-position:top left}
@@ -126,6 +126,51 @@
 .mwhy p{position:absolute; inset:0; color:var(--muted); font-size:.95rem; line-height:1.5; opacity:0; transform:translateY(6px); transition:opacity .4s var(--ease), transform .5s var(--ease)}
 .mwhy p.on{opacity:1; transform:none}
 .mwhy b{color:var(--ink)} .mwhy em{font-style:normal; color:var(--ink); font-weight:600}
+
+/* ---------- Capabilities, phone layout: one continuous read, each point followed by its proof ---------- */
+.caps-m{display:none}
+.m-only{display:none}
+@media (max-width:960px){ .d-only{display:none} .m-only{display:inline} }
+@media (max-width:960px){
+  .caps{display:none}
+  .caps-m{display:grid; gap:0; border-top:2px solid var(--ink)}
+  .cm{display:grid; gap:14px; padding-block:32px 36px; border-bottom:1px solid var(--line); min-width:0}
+  .cm h3{font-size:clamp(1.7rem,7vw,2.2rem); letter-spacing:-.045em}
+  .cm > p{color:var(--muted)}
+  .cm small, .cm-note{font-size:.8rem; color:var(--muted); line-height:1.5}
+  .cm-phone{margin:8px auto 0; width:min(78%,300px); display:grid; gap:10px; justify-items:center}
+  .cm-phone img{width:100%; aspect-ratio:9/15; object-fit:cover; object-position:top; border-radius:28px; border:7px solid var(--ink); box-shadow:0 30px 50px -30px rgba(18,16,25,.6)}
+  .cm-phone figcaption{font-size:.82rem; color:var(--muted); text-align:center}
+  .cm-list{list-style:none; margin:4px 0 0; padding:0; display:grid}
+  .cm-list li{display:grid; grid-template-columns:40px 1fr; gap:14px; align-items:start; padding-block:14px; border-top:1px solid var(--line)}
+  .cm-list .ic{width:40px; height:40px; padding:10px; border-radius:12px; background:#ECE8FF; color:var(--blue)}
+  .cm-list span{color:var(--muted); font-size:.95rem; line-height:1.5}
+  .cm-list b{color:var(--ink)}
+  .cm-speed{background:var(--ink); color:#fff; border-radius:18px; padding:20px; display:grid; gap:18px; margin-top:4px}
+  .cm-big{display:grid; gap:4px}
+  .cm-big b{font-size:3.6rem; font-weight:900; letter-spacing:-.06em; line-height:.9; color:var(--lime)}
+  .cm-big span{font-weight:600; line-height:1.35}
+  .cm-race{display:grid; gap:12px; position:relative; padding-top:22px}
+  .cm-axis{position:absolute; top:0; left:92px; right:44px; height:100%}
+  .cm-axis span{position:absolute; top:0; translate:-50% 0; font-size:.72rem; color:#B9B5C8}
+  .cm-axis span:first-child{translate:0 0}
+  .cm-axis span:last-child{translate:-100% 0}
+  .cm-axis::after{content:""; position:absolute; left:75%; top:18px; bottom:0; width:2px; background:var(--coral)}
+  .cm-row{display:grid; grid-template-columns:80px 1fr 44px; gap:12px; align-items:center; font-size:.9rem}
+  .cm-row i{height:12px; border-radius:6px; background:linear-gradient(var(--lime),var(--lime)) 0 0/var(--w) 100% no-repeat, rgba(255,255,255,.1)}
+  .cm-row b{text-align:right; font-variant-numeric:tabular-nums}
+  .cm-speed small{color:#B9B5C8} .cm-speed small a{color:#fff}
+  .cm-serp{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:12px; margin-top:4px}
+  .cm-serp .q{display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-size:.92rem}
+  .cm-serp .res{display:grid; gap:3px}
+  .cm-serp .res small{color:#4d5156; font-size:.78rem}
+  .cm-serp .res b{color:#1a0dab; font-weight:500; font-size:1.05rem}
+  .cm-serp .rich{display:flex; gap:10px; font-size:.8rem; color:#4d5156} .cm-serp .rich em{font-style:normal; color:#188038; font-weight:600}
+  .cm-serp .res p{color:#4d5156; font-size:.86rem}
+  .cm-clip{margin:6px 0 0; display:grid; gap:8px}
+  .cm-clip video{width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line)}
+  .cm-clip figcaption{font-size:.92rem; color:var(--muted)} .cm-clip figcaption b{color:var(--ink)}
+}
 
 /* ---------- Offers ---------- */
 .offers{border-top:2px solid var(--ink)}
@@ -395,7 +440,7 @@
 
   <section class="sec" id="services" aria-labelledby="cap-h">
     <div class="wrap">
-      <div class="sec-h"><h2 id="cap-h">What you get from us</h2><p>Software that looks great, works for everyone who uses it, loads fast and gets found. Pick one to see it in our work.</p></div>
+      <div class="sec-h"><h2 id="cap-h">What you get from us</h2><p>Software that looks great, works for everyone who uses it, loads fast and gets found. <span class="d-only">Pick one to see it in our work.</span><span class="m-only">Here's each one in our work.</span></p></div>
       <div class="caps">
         <ul class="cap-list" role="tablist" aria-label="What you get">
           <li><button role="tab" aria-selected="true" aria-controls="pn-0" id="tb-0"><b>Interactive design</b><svg class="ic"><use href="#i-arrow"/></svg><span>Interfaces with a point of view: bold layouts, tactile controls and details people remember and come back for.</span></button></li>
@@ -445,6 +490,57 @@
             </div>
           </div></div>
         </div>
+      </div>
+      <div class="caps-m">
+        <article class="cm">
+          <h3>Interactive design</h3>
+          <p>Interfaces with a point of view: bold layouts, tactile controls and details people remember and come back for.</p>
+          <figure class="cm-phone"><img src="shots/zeebay-mob.jpg" alt="Zeebay's storefront on a phone: a bold 'Dress bold' hero with category tiles" loading="lazy"><figcaption>Zeebay, on the phone most of its customers shop from</figcaption></figure>
+        </article>
+        <article class="cm">
+          <h3>Easy for everyone</h3>
+          <p>Clear, simple screens your customers understand straight away, including people who use assistive tools.</p>
+          <ul class="cm-list">
+            <li><svg class="ic"><use href="#i-ear"/></svg><span><b>Works with screen readers.</b> Blind and low-vision customers hear every button, price and message, and can still buy or book.</span></li>
+            <li><svg class="ic"><use href="#i-kbd"/></svg><span><b>No mouse or touch needed.</b> Everything works with a keyboard or a switch device.</span></li>
+            <li><svg class="ic"><use href="#i-text"/></svg><span><b>Easy to read, even zoomed in.</b> Clear text for older eyes, bright sunlight and enlarged pages.</span></li>
+            <li><svg class="ic"><use href="#i-alert"/></svg><span><b>Mistakes explained in plain words.</b> Forms say exactly what to fix, right next to the field.</span></li>
+            <li><svg class="ic"><use href="#i-tap"/></svg><span><b>Buttons made for thumbs.</b> Big enough that nobody taps the wrong thing.</span></li>
+          </ul>
+        </article>
+        <article class="cm">
+          <h3>Speed that keeps customers</h3>
+          <p>Most people don't wait for a slow site. Ours show their content in about a second on a phone.</p>
+          <div class="cm-speed">
+            <p class="cm-big"><b>53%</b><span>of mobile visitors leave a page that takes longer than 3 seconds to load.</span></p>
+            <div class="cm-race" role="img" aria-label="Load time on a phone: Kawona 1.0 seconds, Shaboshabo 1.2 seconds, Zeebay 1.3 seconds, against the 3-second point where most visitors leave">
+              <div class="cm-axis"><span style="left:0">0s</span><span style="left:75%">3s</span><span style="left:100%">4s</span></div>
+              <div class="cm-row"><span>Kawona</span><i style="--w:25%"></i><b>1.0s</b></div>
+              <div class="cm-row"><span>Shaboshabo</span><i style="--w:30%"></i><b>1.2s</b></div>
+              <div class="cm-row"><span>Zeebay</span><i style="--w:32%"></i><b>1.3s</b></div>
+            </div>
+            <small>Visitor figure: <a href="https://blog.google/products/admanager/the-need-for-mobile-speed/" target="_blank" rel="noopener">Google, 2016</a>. Our times measured on an emulated phone, November 2026.</small>
+          </div>
+        </article>
+        <article class="cm">
+          <h3>SEO that's built in</h3>
+          <p>Structured data, sitemaps that update themselves and one clean domain, so search engines can show your products and prices.</p>
+          <div class="cm-serp">
+            <div class="q"><svg class="ic"><use href="#i-search"/></svg>black and gold baggy jeans</div>
+            <div class="res"><small>zeebay.shop › product › goldblck</small><b>Goldblck · Trousers | Zeebay</b><div class="rich"><em>In stock</em><span>GH₵250</span><span>Size L</span></div><p>One-of-one baggy jeans, checked by hand for fabric, stitching and print.</p></div>
+          </div>
+          <small class="cm-note">Illustration of how product data can appear in search. Zeebay scores 100 for SEO in Lighthouse.</small>
+        </article>
+        <article class="cm">
+          <h3>Motion with a purpose</h3>
+          <p>Animation that tells people something happened, not decoration. Three from our work:</p>
+          <figure class="cm-clip"><video src="shots/m-zeebay.mp4" poster="shots/m-zeebay.jpg" muted playsinline loop preload="none" style="background:#EDEDF4" aria-label="Zeebay: an item is added and flies into the bag"></video>
+            <figcaption><b>The piece flies into the bag.</b> Shoppers see it worked, so they don't tap twice.</figcaption></figure>
+          <figure class="cm-clip"><video src="shots/m-kawona-m.mp4" poster="shots/m-kawona-m.jpg" muted playsinline loop preload="none" style="background:#F5EFE3" aria-label="Kawona: handwritten notebook entries fly into the digital ledger"></video>
+            <figcaption><b>The notebook turns into the ledger.</b> Owners instantly see what the app replaces.</figcaption></figure>
+          <figure class="cm-clip"><video src="shots/m-shabo.mp4" poster="shots/m-shabo.jpg" muted playsinline loop preload="none" style="background:#FBF8F1" aria-label="Shaboshabo: the route draws from pickup to destination"></video>
+            <figcaption><b>The route draws itself.</b> Riders see why the fare is what it is.</figcaption></figure>
+        </article>
       </div>
     </div>
   </section>
@@ -677,14 +773,8 @@
 
   /* Capabilities */
   const tabs=[...document.querySelectorAll('.cap-list [role=tab]')], panels=[...document.querySelectorAll('.cap-stage .panel')];
-  const stage=document.querySelector('.cap-stage'), caps=document.querySelector('.caps'), narrow=matchMedia('(max-width:960px)');
-  let sel=0;
-  // On phones the preview opens right under the chosen point; on wider screens it sits beside the list
-  const dock=()=>{ if(narrow.matches) tabs[sel].parentElement.appendChild(stage); else if(stage.parentElement!==caps) caps.appendChild(stage); };
-  const pick=(i,scroll)=>{ sel=i; tabs.forEach((t,j)=>t.setAttribute('aria-selected', j===i)); panels.forEach((p,j)=>p.classList.toggle('on', j===i)); dock();
-    if(scroll && narrow.matches) requestAnimationFrame(()=>{ const top=tabs[i].getBoundingClientRect().top; if(top<72||top>innerHeight*.5) scrollTo({top:scrollY+top-84, behavior:'instant'}); }); };
-  narrow.addEventListener('change', dock); dock();
-  tabs.forEach((t,i)=>{ t.addEventListener('click',()=>pick(i,true)); if(fine) t.addEventListener('mouseenter',()=>pick(i)); t.addEventListener('focus',()=>{ if(!narrow.matches) pick(i); });
+  const pick=i=>{ tabs.forEach((t,j)=>t.setAttribute('aria-selected', j===i)); panels.forEach((p,j)=>p.classList.toggle('on', j===i)); };
+  tabs.forEach((t,i)=>{ t.addEventListener('click',()=>pick(i)); if(fine) t.addEventListener('mouseenter',()=>pick(i)); t.addEventListener('focus',()=>pick(i));
     t.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); tabs[(i+(e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length].focus(); } }); });
 
   /* Motion examples: play one clip at a time, advance when it ends */
@@ -699,6 +789,15 @@
     vids.forEach((v,i)=>v.addEventListener('ended',()=>{ if(panel.classList.contains('on')) show((i+1)%vids.length,true); }));
     if(reduce) vids.forEach(v=>v.setAttribute('controls',''));
     new MutationObserver(()=>{ if(panel.classList.contains('on')){ show(cur,true); cancelAnimationFrame(raf); prog(); } else { vids.forEach(v=>v.pause()); cancelAnimationFrame(raf); } }).observe(panel,{attributes:true, attributeFilter:['class']});
+  })();
+
+  /* Phone layout: each clip plays only while it's on screen */
+  (function(){
+    const vids=[...document.querySelectorAll('.cm-clip video')];
+    if(reduce){ vids.forEach(v=>{ v.controls=true; v.preload='metadata'; }); return; }
+    if(!('IntersectionObserver' in window)) return;
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ v.play().catch(()=>{}); } else v.pause(); }),{threshold:.5});
+    vids.forEach(v=>io.observe(v));
   })();
 
   /* POS preview */
