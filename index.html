@@ -80,7 +80,7 @@
 @media (max-width:960px){ .cap-stage{position:relative; top:0; height:auto} .panel > img{aspect-ratio:16/10} .mstage{min-height:0; width:100%; aspect-ratio:16/10; align-self:start} .motion{grid-template-rows:auto auto auto} }
 .panel{grid-area:1 / 1; position:relative; min-width:0; grid-template-columns:minmax(0,1fr); opacity:0; visibility:hidden; transform:scale(1.02); transition:opacity .5s var(--ease), transform .8s var(--ease), visibility 0s .5s; display:grid}
 .panel.on{opacity:1; visibility:visible; transform:none; transition:opacity .5s var(--ease), transform .8s var(--ease)}
-.panel > img{width:100%; height:100%; object-fit:cover; object-position:top left}
+.panel > img{width:100%; height:100%; object-fit:cover; object-position:top center}
 .panel figcaption{position:absolute; left:16px; bottom:16px; display:flex; gap:12px; font-size:.82rem; font-weight:600}
 .panel figcaption span{background:var(--ink); color:#fff; padding:6px 12px; border-radius:8px}
 .pad{padding:clamp(20px,2.6vw,30px); display:grid; align-content:start; gap:10px}
@@ -450,7 +450,7 @@
           <li><button role="tab" aria-selected="false" aria-controls="pn-4" id="tb-4"><b>Motion with a purpose</b><svg class="ic"><use href="#i-arrow"/></svg><span>Animation that tells people something happened, not decoration. See three examples from our work.</span></button></li>
         </ul>
         <div class="cap-stage">
-          <figure class="panel on" id="pn-0" role="tabpanel" aria-labelledby="tb-0" style="margin:0"><img src="shots/zeebay-fold.jpg" alt="The top of Zeebay's homepage: a bold 'Dress bold' hero with category tiles"><figcaption><span>Zeebay storefront</span></figcaption></figure>
+          <figure class="panel on" id="pn-0" role="tabpanel" aria-labelledby="tb-0" style="margin:0"><img src="shots/z-design.jpg" alt="The top of Zeebay's homepage: a bold 'Dress bold' hero with category tiles"></figure>
           <div class="panel" id="pn-1" role="tabpanel" aria-labelledby="tb-1"><div class="pad a11y">
             <div><i><svg class="ic"><use href="#i-ear"/></svg></i><b>Works with screen readers</b><span>Blind and low-vision customers can hear every button, price and message read aloud, and still buy or book.</span></div>
             <div><i><svg class="ic"><use href="#i-kbd"/></svg></i><b>No mouse or touch needed</b><span>Everything works with a keyboard or a switch device, for people who can't use a mouse or a touch screen.</span></div>
