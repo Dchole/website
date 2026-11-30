@@ -792,28 +792,29 @@
     function build(){
       svg.style.display = innerWidth<1100 ? 'none' : '';
       if(innerWidth<1100) return;
-      const h=hero.getBoundingClientRect(), a=from.getBoundingClientRect(), b=to.getBoundingClientRect(), b2=to2.getBoundingClientRect(), tb=document.getElementById('toybox').getBoundingClientRect();
-      const H=h.height;
-      const sx=a.left+a.width/2-h.left, sy=-2;
-      const ex=b.right-h.left-22, ey=b.top-h.top-12;                   // just above the CTA's right end
-      const gap=Math.min(tb.left-h.left-24, b2.right-h.left+100);       // the lane between the paragraph and the pills
-      const r=Math.min(58, H*.07), cx=sx-170, cy=Math.max(150, H*.30);  // the loop, in the open space under the Email button
+      const h=hero.getBoundingClientRect(), a=from.getBoundingClientRect(), c=to.getBoundingClientRect();
+      const h1=hero.querySelector('h1').getBoundingClientRect(), mk=hero.querySelector('h1 mark').getBoundingClientRect();
+      const X=v=>v-h.left, Y=v=>v-h.top;
+      const Lx=X(c.left), R=X(a.right), CW=R-Lx, rightRoom=h.width-R;
+      const lr=Math.min(CW*.33, Lx*.8), rr=Math.min(CW*.18, rightRoom*.75);   // how far the two loops reach into the margins
+      if(lr<45 || rr<45){ svg.style.display='none'; return; }
+      const hh=h1.height, Y1=Y(h1.top)+hh*.25, Yt=Y(h1.top)+hh*.31, Ym=Y(mk.top)+mk.height*.6, Cy=Y(c.top)+c.height/2;
+      const P0=[X(a.left)+a.width*.4, -2];
       const d=[
-        `M${f(sx)} ${f(sy)}`,
-        `C${f(sx+14)} ${f(cy*.45)} ${f(cx+r*1.9)} ${f(cy-r*1.2)} ${f(cx+r)} ${f(cy)}`,
-        `C${f(cx+r)} ${f(cy+r*.55)} ${f(cx+r*.55)} ${f(cy+r)} ${f(cx)} ${f(cy+r)}`,
-        `C${f(cx-r*.55)} ${f(cy+r)} ${f(cx-r)} ${f(cy+r*.55)} ${f(cx-r)} ${f(cy)}`,
-        `C${f(cx-r)} ${f(cy-r*.6)} ${f(cx-r*.4)} ${f(cy-r*1.05)} ${f(cx+r*.15)} ${f(cy-r)}`,
-        `C${f(cx+r*1.3)} ${f(cy-r*.9)} ${f(cx+r*1.5)} ${f(cy+r*.9)} ${f(cx+r*.6)} ${f(cy+r*1.8)}`,
-        `C${f(cx-r*.2)} ${f(cy+r*2.7)} ${f(gap+70)} ${f(ey-60)} ${f(gap-20)} ${f(ey-12)}`,
-        `C${f(gap-60)} ${f(ey+1)} ${f(ex+50)} ${f(ey+2)} ${f(ex)} ${f(ey+3)}`
+        `M${f(P0[0])} ${f(P0[1])}`,
+        `C${f(P0[0]+70)} ${f(Y1*.35)} ${f(R+rr)} ${f(Y1*.45)} ${f(R+rr)} ${f(Y1)}`,                 // out past the right edge
+        `C${f(R+rr)} ${f(Y1+(Ym-Y1)*.9)} ${f(R+rr*.2)} ${f(Ym+4)} ${f(X(mk.right)+60)} ${f(Ym)}`,   // round the loop and back left
+        `C${f(Lx+CW*.32)} ${f(Ym-5)} ${f(Lx+CW*.06)} ${f(Yt)} ${f(Lx-lr*.45)} ${f(Yt)}`,              // behind the headline, rising
+        `C${f(Lx-lr*.8)} ${f(Yt)} ${f(Lx-lr)} ${f(Yt+(Ym-Yt)*.45)} ${f(Lx-lr)} ${f(Ym-10)}`,           // the left loop
+        `C${f(Lx-lr)} ${f(Ym+40)} ${f(Lx-lr*.25)} ${f(Cy-(Cy-Ym)*.25)} ${f(Lx-8)} ${f(Cy)}`            // down into the CTA
       ].join(' ');
+      const cx=R-170, cy=Y1, r=0;
       line.setAttribute('d',d); ghost.setAttribute('d',d); ghost.setAttribute('transform','translate(2.4 1.6)');
       L=line.getTotalLength();
       const p1=line.getPointAtLength(L), p0=line.getPointAtLength(L-16), ang=Math.atan2(p1.y-p0.y,p1.x-p0.x);
       const w1=[p1.x-14*Math.cos(ang-.55), p1.y-14*Math.sin(ang-.55)], w2=[p1.x-11*Math.cos(ang+.5), p1.y-11*Math.sin(ang+.5)];
       tip.setAttribute('d',`M${f(w1[0])} ${f(w1[1])} Q${f(p1.x-3)} ${f(p1.y-1)} ${f(p1.x)} ${f(p1.y)} Q${f(p1.x-2)} ${f(p1.y+3)} ${f(w2[0])} ${f(w2[1])}`);
-      note.setAttribute('x', f(cx-r-190)); note.setAttribute('y', f(cy+8)); note.setAttribute('transform',`rotate(-7 ${f(cx-r-190)} ${f(cy)})`);
+      note.setAttribute('x', f(R-215)); note.setAttribute('y', f(Y1+4)); note.setAttribute('transform',`rotate(-6 ${f(R-215)} ${f(Y1)})`);
       svg.style.setProperty('--len', Math.ceil(L+4));
       if(!drawn){ drawn=true; if(!reduce){ svg.classList.add('draw'); setTimeout(send, 3300); } }
     }
